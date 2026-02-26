@@ -27,12 +27,7 @@
             </g:hasErrors>
             <g:form action="save">
                 <fieldset class="form">
-                    <div class="fieldcontain required">
-                        <label for="cig">Cig
-                            <span class="required-indicator">*</span>
-                        </label>
-                        <input type="text" name="cig" value="${lotto?.cig}" required="" id="cig"/>
-                    </div>
+                    <f:all bean="lotto"/>
                 </fieldset>
                 <fieldset class="buttons">
                     <g:submitButton name="create" class="save" value="${message(code: 'default.button.create.label', default: 'Create')}" />
