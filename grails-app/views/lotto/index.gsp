@@ -18,7 +18,27 @@
             <g:if test="${flash.message}">
                 <div class="message" role="status">${flash.message}</div>
             </g:if>
-            <f:table collection="${lottoList}" />
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Cig</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <g:each in="${lottoList}" var="lotto">
+                        <tr>
+                            <td>${lotto.id}</td>
+                            <td>${lotto.cig}</td>
+                            <td>
+                                <g:link action="show" id="${lotto.id}">Show</g:link>
+                                <g:link action="edit" id="${lotto.id}">Edit</g:link>
+                            </td>
+                        </tr>
+                    </g:each>
+                </tbody>
+            </table>
 
             <div class="pagination">
                 <g:paginate total="${lottoCount ?: 0}" />

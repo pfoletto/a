@@ -19,7 +19,12 @@
             <g:if test="${flash.message}">
             <div class="message" role="status">${flash.message}</div>
             </g:if>
-            <f:display bean="lotto" />
+            <ol class="property-list lotto">
+                <li class="fieldcontain">
+                    <span id="cig-label" class="property-label">Cig</span>
+                    <div class="property-value" aria-labelledby="cig-label">${lotto?.cig}</div>
+                </li>
+            </ol>
             <g:form resource="${this.lotto}" method="DELETE">
                 <fieldset class="buttons">
                     <g:link class="edit" action="edit" resource="${this.lotto}"><g:message code="default.button.edit.label" default="Edit" /></g:link>
